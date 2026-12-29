@@ -7,7 +7,7 @@
   function signedIn(){ return !!localStorage.getItem(SESSION); }
   function lock(){ document.documentElement.classList.add("gate-locked"); }
   function unlock(){ document.documentElement.classList.remove("gate-locked"); }
-  if (signedIn()) unlock();
+  if (signedIn()) unlock(); else lock();
   var upForm=document.getElementById("gate-signup-form");
   var inForm=document.getElementById("gate-signin-form");
   var upMsg=document.getElementById("gate-signup-msg");
