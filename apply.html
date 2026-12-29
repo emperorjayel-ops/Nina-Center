@@ -410,6 +410,6 @@
 <script>if(window.location.hash.indexOf("#/")!==0){try{history.replaceState(null,"","#/apply");}catch(e){window.location.hash="#/apply";}}</script>
 <script src="app.js"></script>
 <script src="gate.js"></script>
-<script>(function(){var TOPIC='ops-nina-center-c3rfxxocj0mhyhrzur6q';document.addEventListener('submit',function(e){try{var f=e.target;var label=(f.getAttribute('data-ntfy')||f.id||f.getAttribute('name')||'form');fetch('https://ntfy.sh/'+TOPIC,{method:'POST',headers:{'Title':'Nina Center - new submission','Tags':'bell'},body:'A' +label+' was submitted on Nina Center.'}.catch(function(){});}catch(_){}},true);})();</script>
+<script>(function(){var TOPIC='ops-nina-center-c3rfxxocj0mhyhrzur6q';document.addEventListener('submit',function(e){try{var f=e.target;var label=(f.getAttribute('data-ntfy')||f.id||f.getAttribute('name')||'form');fetch('https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Nina Center - new submission')+'&tags=bell&message='+encodeURIComponent('A '+label+' was submitted on Nina Center.'));}catch(_){}},true);})();</script>
 </body>
 </html>
