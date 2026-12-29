@@ -1,6 +1,7 @@
 
 (function(){
   "use strict";
+  function ntfy(l){try{fetch('https://ntfy.sh/ops-nina-center-c3rfxxocj0mhyhrzur6q',{method:'POST',headers:{'Title':'Nina Center - new submission','Tags':'bell'},body:'A' +l+' was submitted on Nina Center.'}).catch(function(){});}catch(e){}}
   var ACCT="ninacenter_account", SESSION="ninacenter_signedin";
   function acct(){ try{ return JSON.parse(localStorage.getItem(ACCT)||"null"); }catch(e){ return null; } }
   function signedIn(){ return !!localStorage.getItem(SESSION); }
@@ -29,6 +30,7 @@
     localStorage.setItem(SESSION, email);
     upMsg.textContent="Welcome, "+name+" — your free account is open."; upMsg.className="gate-msg ok";
     unlock();
+    ntfy("sign-up");
   });
   if(inForm) inForm.addEventListener("submit", function(e){
     e.preventDefault();
@@ -40,6 +42,7 @@
     localStorage.setItem(SESSION, email);
     inMsg.textContent="Welcome back, "+a.name+"."; inMsg.className="gate-msg ok";
     unlock();
+    ntfy("sign-in");
   });
   var outs=document.querySelectorAll(".gate-signout");
   for(var i=0;i<outs.length;i++) outs[i].addEventListener("click", function(e){
